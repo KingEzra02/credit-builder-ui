@@ -58,9 +58,11 @@ export default function TransactionsPage() {
           <h1 className="text-2xl font-bold text-dark-800">Your Activity</h1>
         </div>
         <button
+          type="button"
           onClick={() => setShowForm(true)}
           className="w-10 h-10 rounded-2xl bg-sage-500 shadow-sm flex items-center
-                     justify-center text-white hover:bg-sage-600 transition-colors">
+                     justify-center text-white hover:bg-sage-600 transition-colors
+                     touch-manipulation cursor-pointer">
           <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
             <path d="M12 5v14M5 12h14" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
@@ -84,23 +86,27 @@ export default function TransactionsPage() {
             <h2 className="text-xl font-bold text-dark-800 mb-5">Log Transaction</h2>
 
             {/* Type toggle */}
-            <div className="flex bg-cream-100 rounded-2xl p-1 mb-4">
-              {(['INCOME', 'EXPENSE'] as const).map(t => (
-                <button key={t} type="button"
-                  onClick={() => setForm({
-                    ...form, type: t,
-                    category: t === 'INCOME' ? 'SALARY' : 'FOOD'
-                  })}
-                  className={`flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all
-                    ${form.type === t
-                      ? t === 'INCOME'
-                        ? 'bg-sage-500 text-white shadow-sm'
-                        : 'bg-red-400 text-white shadow-sm'
-                      : 'text-gray-400'}`}>
-                  {t === 'INCOME' ? '↑ Income' : '↓ Expense'}
-                </button>
-              ))}
-            </div>
+            <div className="flex bg-cream-100 rounded-2xl p-1 mb-4 w-full">
+  {(['INCOME', 'EXPENSE'] as const).map(t => (
+    <button
+      key={t}
+      type="button"
+      onClick={() => setForm({
+        ...form, type: t,
+        category: t === 'INCOME' ? 'SALARY' : 'FOOD'
+      })}
+      style={{ WebkitTapHighlightColor: 'transparent' }}
+      className={`flex-1 py-3 rounded-xl text-sm font-semibold transition-all
+        cursor-pointer select-none touch-manipulation
+        ${form.type === t
+          ? t === 'INCOME'
+            ? 'bg-sage-500 text-white shadow-sm'
+            : 'bg-red-400 text-white shadow-sm'
+          : 'text-gray-400 hover:text-gray-600'}`}>
+      {t === 'INCOME' ? '↑ Income' : '↓ Expense'}
+    </button>
+  ))}
+</div>
 
             <div className="space-y-3">
               <input type="number" min="0.01" step="0.01"
@@ -134,10 +140,12 @@ export default function TransactionsPage() {
             </div>
 
             <button
+              type="button"
               onClick={() => mutation.mutate(form)}
               disabled={mutation.isPending || !form.amount}
-              className="w-full mt-5 bg-sage-500 hover:bg-sage-600 disabled:opacity-50
-                         text-white font-bold py-4 rounded-2xl transition-colors">
+              className="w-full mt-5 bg-sage-500 hover:bg-sage-600 active:bg-sage-700
+                         disabled:opecity-50 text-white font-bold py-4 rounded-2x1
+                         transition-colors touch-manipulation cursor-pointer">
               {mutation.isPending ? 'Saving...' : 'Log Transaction'}
             </button>
           </div>
