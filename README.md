@@ -45,15 +45,11 @@ Traditional credit scores punish people who have **never borrowed** — students
 
 **CreditBuilder** flips the model. Instead of asking _"have you had debt before?"_, it asks _"how do you handle the money you have?"_ Users log their income and expenses, and a **behavioural scoring engine** turns that activity into a live credit score between **300 and 850**. The higher the score, the more gamified rewards and micro-credit tiers unlock.
 
-Built with a South-African context in mind (ZAR currency, optional SA ID number, employment status), it is a mobile-first single-page app backed by a secure, stateless Spring Boot REST API.
-
-> **Who it's for:** anyone building a credit reputation from scratch, and any team that wants a reference implementation of behavioural scoring, JWT auth, and a React 19 + Spring Boot 3 stack.
+**Who it's for:** anyone building a credit reputation from scratch, and any team that wants a reference implementation of behavioural scoring, JWT auth, and a React 19 + Spring Boot 3 stack.
 
 ---
 
 ## 📸 Screenshots
-
-> **Capture note:** The public **Login** and **Register** screens were rendered and **verified live** via the running Vite dev server (DOM/accessibility tree confirmed). The four authenticated screens require a booted backend + PostgreSQL, which was not reachable in the documentation environment, so they are shown as **labelled placeholders**. Replace the files in [`docs/screenshots/`](docs/screenshots) with real captures once the API is running locally.
 
 |                          Login                          |                    Register                     |                     Dashboard                     |
 | :-----------------------------------------------------: | :---------------------------------------------: | :-----------------------------------------------: |
@@ -63,20 +59,20 @@ Built with a South-African context in mind (ZAR currency, optional SA ID number,
 
 ---
 
-## ✨ Features
+## Features
 
-- 🔐 **JWT authentication** — stateless register/login with BCrypt-hashed passwords.
-- 📊 **Behavioural credit score (300–850)** — recalculated in real time after every transaction from four weighted factors.
-- 🧾 **Transaction ledger** — log income & expenses across 12 categories, grouped by date.
-- 🏅 **Gamified rewards** — five earnable badges (First Step, Consistent Saver, Score Milestone, 4-Week Streak, Platinum Achiever).
-- 🏦 **Tiered micro-credit** — score unlocks loan offers up to **R500**, with an instant auto-decision and reason.
-- 📈 **Live dashboard** — animated score ring, factor breakdown, sparkline trend, and achievements.
-- 📱 **Mobile-first UI** — custom Tailwind design system (sage/cream palette, DM Sans) with a bottom tab bar.
-- ⚡ **Modern data layer** — TanStack Query caching + Axios interceptors that auto-attach the JWT and handle 401 logout.
+- **JWT authentication** — stateless register/login with BCrypt-hashed passwords.
+- **Behavioural credit score (300–850)** — recalculated in real time after every transaction from four weighted factors.
+- **Transaction ledger** — log income & expenses across 12 categories, grouped by date.
+- **Gamified rewards** — five earnable badges (First Step, Consistent Saver, Score Milestone, 4-Week Streak, Platinum Achiever).
+- **Tiered micro-credit** — score unlocks loan offers up to **R500**, with an instant auto-decision and reason.
+- **Live dashboard** — animated score ring, factor breakdown, sparkline trend, and achievements.
+- **Mobile-first UI** — custom Tailwind design system (sage/cream palette, DM Sans) with a bottom tab bar.
+- **Modern data layer** — TanStack Query caching + Axios interceptors that auto-attach the JWT and handle 401 logout.
 
 ---
 
-## 🧰 Tech Stack
+## Tech Stack
 
 ### Backend — `credit-builder-api`
 
@@ -84,10 +80,10 @@ Built with a South-African context in mind (ZAR currency, optional SA ID number,
 | ----------- | ------------------------------------------------------------ |
 | Language    | **Java 17**                                                  |
 | Framework   | **Spring Boot 3.5.13** (Web, Data JPA, Security, Validation) |
-| Auth        | **JWT** via `io.jsonwebtoken` (jjwt 0.12.3), BCrypt          |
+| Auth        | **JWT** BCrypt                                               |
 | Persistence | **Spring Data JPA / Hibernate**, `ddl-auto=update`           |
-| Database    | **PostgreSQL** (incl. `jsonb` for score breakdowns)          |
-| Build       | **Maven** (wrapper included)                                 |
+| Database    | **PostgreSQL**                                               |
+| Build       | **Maven**                                                    |
 | Boilerplate | **Lombok**                                                   |
 
 ### Frontend — `credit-builder-ui`
@@ -108,14 +104,14 @@ Built with a South-African context in mind (ZAR currency, optional SA ID number,
 
 ```mermaid
 flowchart LR
-    subgraph Client["🖥️ credit-builder-ui — React 19 SPA"]
+    subgraph Client[" credit-builder-ui — React 19 SPA"]
         Pages["Pages<br/>Login · Register · Dashboard<br/>Transactions · Loans · Profile"]
         RQ["TanStack Query<br/>cache + mutations"]
         AX["Axios instance<br/>JWT interceptor · 401 handler"]
         Pages --> RQ --> AX
     end
 
-    subgraph API["☕ credit-builder-api — Spring Boot 3"]
+    subgraph API[" credit-builder-api — Spring Boot 3"]
         direction TB
         Filter["JwtAuthFilter<br/>(OncePerRequestFilter)"]
         Ctrls["REST Controllers<br/>Auth · Transaction · Loan · Reward"]
@@ -124,7 +120,7 @@ flowchart LR
         Filter --> Ctrls --> Svcs --> Repos
     end
 
-    DB[("🐘 PostgreSQL<br/>Users · Transactions<br/>CreditScore(jsonb) · Loans · Rewards")]
+    DB[(" PostgreSQL<br/>Users · Transactions<br/>CreditScore(jsonb) · Loans · Rewards")]
 
     AX -- "HTTPS + Bearer JWT<br/>/api/**" --> Filter
     Repos -- "JPA / Hibernate" --> DB
@@ -154,7 +150,7 @@ sequenceDiagram
 
 ---
 
-## 🧮 How the Credit Score Works
+## How the Credit Score Works
 
 Every time a transaction is logged, `CreditScoringService` recomputes the score from a **base of 100 points** plus four behavioural factors, then **clamps the result between 300 and 850**. The full breakdown is stored as `jsonb` and shown on the dashboard.
 
@@ -294,7 +290,7 @@ credit-builder-ui/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -315,11 +311,9 @@ cd CreaditBuilder
 CREATE DATABASE creditbuilder;
 ```
 
-Hibernate creates/updates the schema automatically (`spring.jpa.hibernate.ddl-auto=update`) — **no manual migrations required**.
-
 ### 3. Backend — `credit-builder-api`
 
-Set the [required environment variables](#-environment-variables), then run the Maven wrapper:
+Set the [required environment variables](#-environment-variables):
 
 ```bash
 cd credit-builder-api
@@ -345,11 +339,11 @@ npm run dev
 
 Vite serves on **http://localhost:5173** (already whitelisted in the backend CORS config).
 
-> **Heads-up:** `src/api/axios.ts` currently points `baseURL` at a deployed EC2 instance. For local development, change it to `http://localhost:8080/api`. Extracting this into a `VITE_API_URL` env var is on the [roadmap](#-roadmap).
+**Heads-up:** `src/api/axios.ts` currently points `baseURL` at a deployed EC2 instance. For local development, change it to `http://localhost:8080/api`. Extracting this into a `VITE_API_URL` env var is on the [roadmap](#-roadmap).
 
 ---
 
-## 🔑 Environment Variables
+## Environment Variables
 
 The backend **will not boot** until all five variables are set. Create a `.env` (or export them in your shell / IDE run config).
 
@@ -362,9 +356,9 @@ DB_USERNAME=postgres
 DB_PASSWORD=your_password_here
 
 # --- JWT ---
-# Secret must be long enough for HMAC-SHA (32+ chars / 256-bit recommended)
-JWT_SECRET=change-me-to-a-long-random-256-bit-secret-value
-# Token lifetime in milliseconds (e.g. 86400000 = 24h)
+# Secret must be long enough for HMAC-SHA
+JWT_SECRET=long-random-256-bit-secret-value
+# Token lifetime in milliseconds
 JWT_EXPIRATION=86400000
 ```
 
@@ -378,7 +372,7 @@ JWT_EXPIRATION=86400000
 
 ---
 
-## 📡 API Reference
+## API Reference
 
 Base URL: `http://localhost:8080` • All `/api/auth/**` routes are **public**; everything else requires an `Authorization: Bearer <token>` header.
 
@@ -434,7 +428,7 @@ _Validations:_ email format, password ≥ 8 chars, unique email & SA ID.
 
 </details>
 
-### 🧾 Transactions — `/api/transactions` 🔒
+### Transactions — `/api/transactions` 🔒
 
 <details>
 <summary><b>POST</b> <code>/api/transactions</code> — log a transaction (triggers rescore + badge check)</summary>
@@ -499,7 +493,7 @@ Before any transaction exists, returns: `{ "message": "No score yet — log your
 
 </details>
 
-### 🏦 Loans — `/api/loans` 🔒
+### Loans — `/api/loans` 🔒
 
 <details>
 <summary><b>POST</b> <code>/api/loans/apply</code> — apply for micro-credit (auto-decision)</summary>
@@ -526,7 +520,7 @@ Uses the user's latest credit score. **Response `200`**
 
 </details>
 
-### 🏅 Rewards — `/api/rewards` 🔒
+### Rewards — `/api/rewards` 🔒
 
 <details>
 <summary><b>GET</b> <code>/api/rewards/me</code> — my earned badges</summary>
@@ -549,29 +543,6 @@ Uses the user's latest credit score. **Response `200`**
 
 ---
 
-## ☁️ Deployment
-
-**Backend (Spring Boot → JAR):**
-
-```bash
-cd credit-builder-api
-./mvnw clean package          # produces target/credit-builder-api-0.0.1-SNAPSHOT.jar
-java -jar target/credit-builder-api-0.0.1-SNAPSHOT.jar
-```
-
-Provide the five env vars in the target environment (systemd unit, Docker `-e` flags, or your PaaS dashboard). The included CORS config already whitelists the production S3 origin `creditbuilder-ui-ezra.s3-website.af-south-1.amazonaws.com` alongside `localhost:5173`.
-
-**Frontend (Vite → static site):**
-
-```bash
-cd credit-builder-ui
-npm run build                 # outputs dist/
-```
-
-Host `dist/` on any static host — the project is set up for **AWS S3 static website hosting** (region `af-south-1`) with the API on **EC2**. Update `axios.ts` (or a future `VITE_API_URL`) to point at your API host, and ensure that origin is in the backend's allowed CORS list.
-
----
-
 ## 🗺 Roadmap
 
 - [ ] Externalise the frontend API URL into `VITE_API_URL` (remove the hardcoded IP in `axios.ts`).
@@ -586,7 +557,7 @@ Host `dist/` on any static host — the project is set up for **AWS S3 static we
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repo and create a feature branch: `git checkout -b feature/my-feature`.
 2. Commit your changes with clear messages.
