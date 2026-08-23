@@ -57,9 +57,9 @@ Built with a South-African context in mind (ZAR currency, optional SA ID number,
 
 |                          Login                          |                    Register                     |                     Dashboard                     |
 | :-----------------------------------------------------: | :---------------------------------------------: | :-----------------------------------------------: |
-|        ![Login](docs/screenshots/login-page.png)        | ![Register](docs/screenshots/register-page.svg) | ![Dashboard](docs/screenshots/dashboard-page.svg) |
+|        ![Login](docs/screenshots/login-page.png)        | ![Register](docs/screenshots/register-page.png) | ![Dashboard](docs/screenshots/dashboard-page.png) |
 |                    **Transactions**                     |               **Banking / Loans**               |                    **Profile**                    |
-| ![Transactions](docs/screenshots/transactions-page.svg) |    ![Loans](docs/screenshots/loans-page.svg)    |   ![Profile](docs/screenshots/profile-page.svg)   |
+| ![Transactions](docs/screenshots/transactions-page.png) |    ![Loans](docs/screenshots/loans-page.png)    |   ![Profile](docs/screenshots/profile-page.png)   |
 
 ---
 
