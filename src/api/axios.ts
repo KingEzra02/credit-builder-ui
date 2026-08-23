@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://13.247.68.78:8080/api',  // ← your EC2 public IP
+  baseURL: 'http://localhost:8080/api',  
   headers: { 'Content-Type': 'application/json' },
 });
 

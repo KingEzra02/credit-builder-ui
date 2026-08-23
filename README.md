@@ -55,11 +55,11 @@ Built with a South-African context in mind (ZAR currency, optional SA ID number,
 
 > **Capture note:** The public **Login** and **Register** screens were rendered and **verified live** via the running Vite dev server (DOM/accessibility tree confirmed). The four authenticated screens require a booted backend + PostgreSQL, which was not reachable in the documentation environment, so they are shown as **labelled placeholders**. Replace the files in [`docs/screenshots/`](docs/screenshots) with real captures once the API is running locally.
 
-|                       Login                        |                  Register                  |                  Dashboard                   |
-| :------------------------------------------------: | :----------------------------------------: | :------------------------------------------: |
-|        ![Login](docs/screenshots/login.svg)        | ![Register](docs/screenshots/register.svg) | ![Dashboard](docs/screenshots/dashboard.svg) |
-|                  **Transactions**                  |            **Banking / Loans**             |                 **Profile**                  |
-| ![Transactions](docs/screenshots/transactions.svg) |    ![Loans](docs/screenshots/loans.svg)    |   ![Profile](docs/screenshots/profile.svg)   |
+|                          Login                          |                    Register                     |                     Dashboard                     |
+| :-----------------------------------------------------: | :---------------------------------------------: | :-----------------------------------------------: |
+|        ![Login](docs/screenshots/login-page.png)        | ![Register](docs/screenshots/register-page.svg) | ![Dashboard](docs/screenshots/dashboard-page.svg) |
+|                    **Transactions**                     |               **Banking / Loans**               |                    **Profile**                    |
+| ![Transactions](docs/screenshots/transactions-page.svg) |    ![Loans](docs/screenshots/loans-page.svg)    |   ![Profile](docs/screenshots/profile-page.svg)   |
 
 ---
 
